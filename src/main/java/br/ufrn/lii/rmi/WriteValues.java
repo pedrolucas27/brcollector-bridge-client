@@ -1,0 +1,52 @@
+package br.ufrn.lii.rmi;
+
+import br.ufrn.lii.Utils;
+import br.ufrn.lii.brcollector.connection.rmi.RequestRDA;
+import br.ufrn.lii.commonsdomain.GenericData;
+import br.ufrn.lii.commonsdomain.process.ProcessData;
+import br.ufrn.lii.commonsdomain.process.TagItem;
+
+import java.rmi.RemoteException;
+import java.util.List;
+import java.util.Map;
+
+
+public class WriteValues {
+
+    public static void main(String[] args) {
+        try{
+            RdaBridge rdaBridge = new RdaBridge("localhost", 1098, "bridge");
+            RequestRDA rda = rdaBridge.getRequest("matrikon");
+            rda.connect();
+
+            Map<TagItem, GenericData> dataMap = getValuesForWriting();
+            List<Boolean> results = rda.writeValues(dataMap);
+
+            if(!results.contains(Boolean.FALSE)){
+                System.out.println("Escrita realizada em todos os itens.");
+            }else{
+                System.out.println("Erro na escrita em uma ou mais tag.");
+            }
+
+            for(TagItem tag : dataMap.keySet()){
+                ProcessData data = rda.getCurrentValue(tag);
+
+                System.out.println("Tag: " + tag.getName());
+                Utils.printProcessData(data);
+            }
+        }catch (RemoteException exception){
+            System.err.println(exception.getMessage());
+        }
+    }
+
+    private static Map<TagItem, GenericData> getValuesForWriting() {
+        TagItem tag01 = Utils.createTagItem("Bucket Brigade.Int4", "Brigade.Int4");
+        GenericData dataTag01 = new GenericData(100);
+
+        TagItem tag02 = Utils.createTagItem("Bucket Brigade.Money", "Brigade.Money");
+        GenericData dataTag02 = new GenericData(1000.12);
+
+        return Map.of(tag01, dataTag01, tag02, dataTag02);
+    }
+
+}

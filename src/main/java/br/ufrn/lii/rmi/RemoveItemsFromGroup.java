@@ -1,0 +1,33 @@
+package br.ufrn.lii.rmi;
+
+import br.ufrn.lii.Utils;
+import br.ufrn.lii.brcollector.connection.rmi.RequestRDA;
+import br.ufrn.lii.commonsdomain.TagItemGroup;
+import br.ufrn.lii.commonsdomain.process.TagItem;
+
+import java.rmi.RemoteException;
+import java.util.List;
+
+public class RemoveItemsFromGroup {
+
+    public static void main(String[] args) {
+        try {
+            RdaBridge rdaBridge = new RdaBridge("localhost", 1098, "bridge");
+            RequestRDA rda = rdaBridge.getRequest("matrikon");
+            rda.connect();
+
+            System.out.println("Criando grupo e adicionando item...");
+
+            TagItem tagItem = Utils.createTagItem("Random.Money", "Money");
+            TagItemGroup group = rda.createGroup("grupo-01");
+            rda.addItemsToGroup(group, tagItem);
+
+            System.out.println("\nRemovendo item...\n");
+
+            List<Boolean> results = rda.removeItemsFromGroup(group, tagItem);
+            System.out.println("Resultado da remoção = " + results);
+        } catch (RemoteException exception) {
+            System.err.println("Erro de comunicação remota: " + exception.getMessage());
+        }
+    }
+}

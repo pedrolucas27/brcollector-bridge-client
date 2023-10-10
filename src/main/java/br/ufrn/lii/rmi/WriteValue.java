@@ -1,0 +1,35 @@
+package br.ufrn.lii.rmi;
+
+import br.ufrn.lii.brcollector.connection.rmi.RequestRDA;
+import br.ufrn.lii.commonsdomain.GenericData;
+import br.ufrn.lii.commonsdomain.process.ProcessData;
+import br.ufrn.lii.commonsdomain.process.TagItem;
+import br.ufrn.lii.Utils;
+
+import java.rmi.RemoteException;
+
+public class WriteValue {
+
+    public static void main(String[] args) {
+        try{
+            RdaBridge rdaBridge = new RdaBridge("localhost", 1098, "bridge");
+            RequestRDA rda = rdaBridge.getRequest("matrikon");
+            rda.connect();
+
+            TagItem tagItem = Utils.createTagItem("Bucket Brigade.Int4", "Brigade.Int4");
+
+            boolean result = rda.writeValue(tagItem, new GenericData(5));
+            if(result){
+                System.out.println("Escrita realizada com sucesso.");
+            }else{
+                System.out.println("Erro na escrita no tag.");
+            }
+
+            ProcessData processData = rda.getCurrentValue(tagItem);
+            Utils.printProcessData(processData);
+        }catch (RemoteException exception){
+            System.err.println(exception.getMessage());
+        }
+    }
+
+}
