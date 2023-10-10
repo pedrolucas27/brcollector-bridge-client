@@ -41,10 +41,10 @@ public class WriteValues {
 
     private static Map<TagItem, GenericData> getValuesForWriting() {
         TagItem tag01 = Utils.createTagItem("Bucket Brigade.Int4", "Brigade.Int4");
-        GenericData dataTag01 = new GenericData(100);
+        GenericData dataTag01 = new GenericData(321);
 
         TagItem tag02 = Utils.createTagItem("Bucket Brigade.Money", "Brigade.Money");
-        GenericData dataTag02 = new GenericData(1000.12);
+        GenericData dataTag02 = new GenericData(120f);
 
         return Map.of(tag01, dataTag01, tag02, dataTag02);
     }

@@ -16,9 +16,9 @@ public class WriteValue {
             RequestRDA rda = rdaBridge.getRequest("matrikon");
             rda.connect();
 
-            TagItem tagItem = Utils.createTagItem("Bucket Brigade.Int4", "Brigade.Int4");
+            TagItem tagItem = Utils.createTagItem("Bucket Brigade.Int2", "Brigade.Int2");
 
-            boolean result = rda.writeValue(tagItem, new GenericData(5));
+            boolean result = rda.writeValue(tagItem, new GenericData(71));
             if(result){
                 System.out.println("Escrita realizada com sucesso.");
             }else{

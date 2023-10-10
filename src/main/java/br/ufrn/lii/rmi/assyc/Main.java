@@ -18,6 +18,8 @@ public class Main {
             System.err.println(exception.getMessage());
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
+        }finally {
+            System.exit(0);
         }
 
     }
