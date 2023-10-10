@@ -1,2 +1,1 @@
-# brcollector-bridge-client
-Cliente da Bridge RMI do BR-Collector
+# Cliente da Bridge RMI do BR-Collector
