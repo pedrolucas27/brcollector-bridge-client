@@ -27,7 +27,7 @@ public class AssyncRead {
 
         rda.removeSubscription(subscription);
 
-        System.out.println("Desconectando..");
+        System.out.println("Desconectando...");
         rda.disconnect();
     }
 }
