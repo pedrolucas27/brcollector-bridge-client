@@ -8,10 +8,12 @@ import java.util.List;
 
 public class BrowseNode {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws RemoteException {
+        RequestRDA rda = null;
+
         try{
             RdaBridge rdaBridge = new RdaBridge("localhost", 1098, "bridge");
-            RequestRDA rda = rdaBridge.getRequest("matrikon");
+            rda = rdaBridge.getRequest("matrikon");
             rda.connect();
 
             TagItem parentNode = new TagItem();
@@ -21,6 +23,8 @@ public class BrowseNode {
             showResult(tags);
         }catch (RemoteException exception){
             System.err.println(exception.getMessage());
+        }finally {
+            if(rda != null) rda.disconnect();
         }
     }
 

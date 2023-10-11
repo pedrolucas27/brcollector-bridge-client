@@ -7,10 +7,12 @@ import java.rmi.RemoteException;
 
 public class RemoveGroup {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws RemoteException {
+        RequestRDA rda = null;
+
         try{
             RdaBridge rdaBridge = new RdaBridge("localhost", 1098, "bridge");
-            RequestRDA rda = rdaBridge.getRequest("matrikon");
+            rda = rdaBridge.getRequest("matrikon");
             rda.connect();
 
             System.out.println("Criando grupo...");
@@ -25,6 +27,8 @@ public class RemoveGroup {
             }
         }catch (RemoteException exception){
             System.err.println(exception.getMessage());
+        }finally {
+            if(rda != null) rda.disconnect();
         }
     }
 }

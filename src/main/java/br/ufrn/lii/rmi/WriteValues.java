@@ -13,10 +13,12 @@ import java.util.Map;
 
 public class WriteValues {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws RemoteException {
+        RequestRDA rda = null;
+
         try{
             RdaBridge rdaBridge = new RdaBridge("localhost", 1098, "bridge");
-            RequestRDA rda = rdaBridge.getRequest("matrikon");
+            rda = rdaBridge.getRequest("matrikon");
             rda.connect();
 
             Map<TagItem, GenericData> dataMap = getValuesForWriting();
@@ -36,11 +38,13 @@ public class WriteValues {
             }
         }catch (RemoteException exception){
             System.err.println(exception.getMessage());
+        }finally {
+            if(rda != null) rda.disconnect();
         }
     }
 
     private static Map<TagItem, GenericData> getValuesForWriting() {
-        TagItem tag01 = Utils.createTagItem("Bucket Brigade.Int4", "Brigade.Int4");
+        TagItem tag01 = Utils.createTagItem("Bucket Brigade.Int1", "Brigade.Int4");
         GenericData dataTag01 = new GenericData(321);
 
         TagItem tag02 = Utils.createTagItem("Bucket Brigade.Money", "Brigade.Money");

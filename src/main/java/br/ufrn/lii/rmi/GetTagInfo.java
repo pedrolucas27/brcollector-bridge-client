@@ -7,10 +7,12 @@ import java.rmi.RemoteException;
 
 public class GetTagInfo {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws RemoteException {
+        RequestRDA rda = null;
+
         try{
             RdaBridge rdaBridge = new RdaBridge("localhost", 1098, "bridge");
-            RequestRDA rda = rdaBridge.getRequest("matrikon");
+            rda = rdaBridge.getRequest("matrikon");
             rda.connect();
 
             TagItem tag = new TagItem();
@@ -20,6 +22,8 @@ public class GetTagInfo {
             System.out.println(tagInfo);*/
         }catch (RemoteException exception){
             System.err.println(exception.getMessage());
+        }finally {
+            if(rda != null) rda.disconnect();
         }
     }
 }

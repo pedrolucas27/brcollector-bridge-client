@@ -9,10 +9,12 @@ import java.rmi.RemoteException;
 
 public class GetCurrentValue {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws RemoteException {
+        RequestRDA rda = null;
+
         try {
             RdaBridge rdaBridge = new RdaBridge("localhost", 1098, "bridge");
-            RequestRDA rda = rdaBridge.getRequest("matrikon");
+            rda = rdaBridge.getRequest("matrikon");
             rda.connect();
 
             TagItem tagInt = new TagItem();
@@ -22,6 +24,8 @@ public class GetCurrentValue {
             Utils.printProcessData(processData);
         }catch (RemoteException exception){
             System.err.println(exception.getMessage());
+        }finally {
+            if(rda != null) rda.disconnect();
         }
     }
 

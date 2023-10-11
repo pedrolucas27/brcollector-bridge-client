@@ -7,7 +7,7 @@ import java.rmi.RemoteException;
 
 public class Main {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws RemoteException {
         try{
             RdaBridge rdaBridge = new RdaBridge("localhost", 1098, "bridge");
             RequestRDA rda = rdaBridge.getRequest("matrikon");
@@ -21,7 +21,6 @@ public class Main {
         }finally {
             System.exit(0);
         }
-
     }
 
 }

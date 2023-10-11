@@ -10,10 +10,12 @@ import java.util.List;
 
 public class RemoveItemsFromGroup {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws RemoteException {
+        RequestRDA rda = null;
+
         try {
             RdaBridge rdaBridge = new RdaBridge("localhost", 1098, "bridge");
-            RequestRDA rda = rdaBridge.getRequest("matrikon");
+            rda = rdaBridge.getRequest("matrikon");
             rda.connect();
 
             System.out.println("Criando grupo e adicionando item...");
@@ -28,6 +30,8 @@ public class RemoveItemsFromGroup {
             System.out.println("Resultado da remoção = " + results);
         } catch (RemoteException exception) {
             System.err.println("Erro de comunicação remota: " + exception.getMessage());
+        }finally {
+            if(rda != null) rda.disconnect();
         }
     }
 }
