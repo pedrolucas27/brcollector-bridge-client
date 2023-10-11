@@ -20,18 +20,26 @@ public class WriteValue {
 
             TagItem tagItem = Utils.createTagItem("Bucket Brigade.Int2", "Brigade.Int2");
 
-            boolean result = rda.writeValue(tagItem, new GenericData(71));
+            int value = (int) (Math.random() * 1000);
+
+            System.out.println("Valor para ser escrito na tag: "+value);
+
+            boolean result = rda.writeValue(tagItem, new GenericData(value));
             if(result){
                 System.out.println("Escrita realizada com sucesso.");
             }else{
                 System.out.println("Erro na escrita no tag.");
             }
 
+            Thread.sleep(1000);
+
             ProcessData processData = rda.getCurrentValue(tagItem);
             Utils.printProcessData(processData);
         }catch (RemoteException exception){
             System.err.println(exception.getMessage());
-        }finally {
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        } finally {
             if(rda != null) rda.disconnect();
         }
     }

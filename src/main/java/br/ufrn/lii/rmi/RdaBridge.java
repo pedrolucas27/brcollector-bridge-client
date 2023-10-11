@@ -35,7 +35,7 @@ public class RdaBridge {
     }
 
     public RequestRDA getRequest(String serveName) throws RemoteException {
-        return this.conn.getRequestRDA("");
+        return this.conn.getRequestRDA(serveName);
     }
 
 
